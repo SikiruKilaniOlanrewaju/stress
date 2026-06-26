@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Dataset Upload</h1>
+  <p>Upload a biosignal file to inspect records, missing values, and signal summaries.</p>
+</section>
+<form class="panel form" action="/ui/dataset" method="post" enctype="multipart/form-data">
+  <label>Dataset File</label>
+  <input type="file" name="file" accept=".csv,.xlsx,.xls,.json" required />
+  <button class="button primary" type="submit">Analyze Dataset</button>
+</form>
+{% endblock %}

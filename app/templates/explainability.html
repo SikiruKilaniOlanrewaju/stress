@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Explainability</h1>
+  <p>Inspect feature importance for trained models.</p>
+</section>
+<form class="panel form" action="/ui/explainability" method="post">
+  <label>Model</label>
+  <select name="model_name">
+    {% for model in models %}
+      <option value="{{ model }}">{{ model }}</option>
+    {% endfor %}
+  </select>
+  <button class="button primary" type="submit">Show Explanation</button>
+</form>
+{% endblock %}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stress Detection System</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Stress Detection System</div>
+          <div class="brand-subtitle">HTML + CSS Frontend</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/ui">Home</a>
+        <a href="/ui/dataset">Dataset Upload</a>
+        <a href="/ui/training">Model Training</a>
+        <a href="/ui/prediction">Prediction</a>
+        <a href="/ui/explainability">Explainability</a>
+        <a href="/ui/reports">Reports</a>
+        <a href="/docs">API Docs</a>
+      </nav>
+      <div class="sidebar-note">
+        Large dataset support and research-grade ML workflow.
+      </div>
+    </aside>
+    <main class="content">
+      
+<section class="page-header">
+  <h1>Dataset Overview</h1>
+  <p>large_synthetic_stress_dataset.csv | 20000 rows | 12 columns</p>
+</section>
+<div class="grid two">
+  <div class="card">
+    <h2>Preview</h2>
+    <div class="table-wrap"><table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>timestamp</th>
+      <th>subject_id</th>
+      <th>heart_rate</th>
+      <th>eda</th>
+      <th>eeg_alpha</th>
+      <th>eeg_beta</th>
+      <th>eeg_theta</th>
+      <th>eeg_delta</th>
+      <th>emg</th>
+      <th>skin_conductance</th>
+      <th>hrv</th>
+      <th>label</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2024-01-03 10:02:00</td>
+      <td>32.0</td>
+      <td>87.920174</td>
+      <td>0.146832</td>
+      <td>1.2767</td>
+      <td>1.0170</td>
+      <td>0.9408</td>
+      <td>0.8118</td>
+      <td>0.256671</td>
+      <td>1.2584</td>
+      <td>58.65</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-07 12:27:00</td>
+      <td>35.0</td>
+      <td>75.900000</td>
+      <td>0.204700</td>
+      <td>1.1578</td>
+      <td>1.1225</td>
+      <td>0.9992</td>
+      <td>0.8469</td>
+      <td>0.279800</td>
+      <td>0.8973</td>
+      <td>60.85</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-03 23:09:00</td>
+      <td>21.0</td>
+      <td>75.950000</td>
+      <td>0.319500</td>
+      <td>1.1207</td>
+      <td>1.2738</td>
+      <td>1.1237</td>
+      <td>0.9050</td>
+      <td>0.359000</td>
+      <td>1.3970</td>
+      <td>57.45</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-07 10:30:00</td>
+      <td>39.0</td>
+      <td>70.460000</td>
+      <td>0.047600</td>
+      <td>1.3850</td>
+      <td>0.9746</td>
+      <td>1.1053</td>
+      <td>0.8869</td>
+      <td>0.224200</td>
+      <td>1.0598</td>
+      <td>52.77</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-14 01:08:00</td>
+      <td>7.0</td>
+      <td>75.470000</td>
+      <td>0.078600</td>
+      <td>1.1941</td>
+      <td>0.7245</td>
+      <td>0.9931</td>
+      <td>0.9665</td>
+      <td>0.093500</td>
+      <td>1.0507</td>
+      <td>61.49</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-07 16:58:00</td>
+      <td>32.0</td>
+      <td>79.310000</td>
+      <td>0.129200</td>
+      <td>1.1635</td>
+      <td>0.9472</td>
+      <td>0.9921</td>
+      <td>0.8250</td>
+      <td>0.192200</td>
+      <td>1.1265</td>
+      <td>65.43</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-13 00:36:00</td>
+      <td>2.0</td>
+      <td>79.940000</td>
+      <td>0.260300</td>
+      <td>0.9395</td>
+      <td>0.9998</td>
+      <td>0.9792</td>
+      <td>1.0818</td>
+      <td>0.299500</td>
+      <td>1.6046</td>
+      <td>50.51</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-09 07:15:00</td>
+      <td>14.0</td>
+      <td>83.330000</td>
+      <td>0.235900</td>
+      <td>1.0868</td>
+      <td>0.9974</td>
+      <td>1.0925</td>
+      <td>0.8807</td>
+      <td>0.281200</td>
+      <td>1.5082</td>
+      <td>46.61</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-11 04:07:00</td>
+      <td>38.0</td>
+      <td>80.250000</td>
+      <td>0.303400</td>
+      <td>1.1872</td>
+      <td>1.1280</td>
+      <td>1.1591</td>
+      <td>1.0179</td>
+      <td>0.270400</td>
+      <td>1.5125</td>
+      <td>46.52</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-03 09:54:00</td>
+      <td>12.0</td>
+      <td>78.215588</td>
+      <td>0.149198</td>
+      <td>1.2720</td>
+      <td>0.8342</td>
+      <td>0.9217</td>
+      <td>0.8679</td>
+      <td>0.142387</td>
+      <td>0.7533</td>
+      <td>49.99</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-11 08:32:00</td>
+      <td>21.0</td>
+      <td>66.910000</td>
+      <td>0.077000</td>
+      <td>1.4693</td>
+      <td>0.8396</td>
+      <td>0.9192</td>
+      <td>0.8369</td>
+      <td>0.232200</td>
+      <td>1.0193</td>
+      <td>71.93</td>
+      <td>Low Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-09 13:04:00</td>
+      <td>8.0</td>
+      <td>93.830000</td>
+      <td>0.397300</td>
+      <td>0.9691</td>
+      <td>1.0597</td>
+      <td>1.1889</td>
+      <td>1.0671</td>
+      <td>0.390600</td>
+      <td>1.6607</td>
+      <td>30.60</td>
+      <td>High Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-08 11:52:00</td>
+      <td>13.0</td>
+      <td>87.070000</td>
+      <td>0.391600</td>
+      <td>0.8736</td>
+      <td>1.2235</td>
+      <td>1.2755</td>
+      <td>1.1994</td>
+      <td>0.415500</td>
+      <td>1.6855</td>
+      <td>43.89</td>
+      <td>High Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-06 05:35:00</td>
+      <td>14.0</td>
+      <td>86.850000</td>
+      <td>0.312000</td>
+      <td>1.2431</td>
+      <td>1.2023</td>
+      <td>0.9832</td>
+      <td>1.0173</td>
+      <td>0.235400</td>
+      <td>1.7800</td>
+      <td>52.89</td>
+      <td>Moderate Stress</td>
+    </tr>
+    <tr>
+      <td>2024-01-03 21:53:00</td>
+      <td>2.0</td>
+      <td>110.533750</td>
+      <td>0.559987</td>
+      <td>0.9487</td>
+      <td>1.3160</td>
+      <td>1.1585</td>
+      <td>1.2278</td>
+      <td>0.577750</td>
+      <td>1.5309</td>
+      <td>44.36</td>
+      <td>High Stress</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <div class="card">
+    <h2>Missing Values</h2>
+    <div class="table-wrap"><table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>missing_values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>timestamp</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>subject_id</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>heart_rate</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>eda</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>eeg_alpha</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>eeg_beta</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>eeg_theta</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>eeg_delta</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>emg</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>skin_conductance</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>hrv</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>label</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+</div>
+<div class="card">
+  <h2>Signal Summary</h2>
+  <div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.5.0.min.js" integrity="sha256-fHbNLP+GlIXN+efbQec78UkemUz3NJp7UmfGxC1tNxs=" crossorigin="anonymous"></script>                <div id="440192b8-bcec-4f30-aa91-918795c2f681" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("440192b8-bcec-4f30-aa91-918795c2f681")) {                    Plotly.newPlot(                        "440192b8-bcec-4f30-aa91-918795c2f681",                        [{"hovertemplate":"Column=%{x}\u003cbr\u003eMissing values=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["timestamp","subject_id","heart_rate","eda","eeg_alpha","eeg_beta","eeg_theta","eeg_delta","emg","skin_conductance","hrv","label"],"xaxis":"x","y":{"dtype":"i1","bdata":"AAAAAAAAAAAAAAAA"},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Column"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Missing values"}},"legend":{"tracegroupgap":0},"title":{"text":"Missing Values Summary"},"barmode":"relative"},                        {"responsive": true}                    )                };            </script>        </div>
+</div>
+
+    </main>
+  </div>
+</body>
+</html>

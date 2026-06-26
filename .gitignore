@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/
+.venv/
+venv/
+env/
+stress_detection.db
+models/trained_models/*
+!models/trained_models/.gitkeep
+dataset/raw/*
+!dataset/raw/.gitkeep
+!dataset/raw/large_synthetic_stress_dataset.csv
+dataset/processed/*
+!dataset/processed/.gitkeep
+notebooks/*
+!notebooks/.gitkeep

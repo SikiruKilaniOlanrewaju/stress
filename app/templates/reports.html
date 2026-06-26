@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Reports</h1>
+  <p>Downloadable exports can be added here for PDF and CSV outputs.</p>
+</section>
+<div class="grid two">
+  <div class="card">
+    <h2>Available Models</h2>
+    <ul class="list">
+      {% for model in models %}
+        <li>{{ model }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Download Report</h2>
+    <p>Generate a PDF report for any trained model.</p>
+    <form class="form" action="/ui/reports/pdf" method="get">
+      <label>Model</label>
+      <select name="model_name">
+        {% for model in models %}
+          <option value="{{ model }}">{{ model }}</option>
+        {% endfor %}
+      </select>
+      <button class="button primary" type="submit">Download PDF</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

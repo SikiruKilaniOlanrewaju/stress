@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Training Result</h1>
+  <p>{{ result.model_name }} | {{ result.algorithm }}</p>
+</section>
+<div class="grid three">
+  <div class="metric-card"><span>Accuracy</span><strong>{{ "%.3f"|format(metrics.accuracy) }}</strong></div>
+  <div class="metric-card"><span>Precision</span><strong>{{ "%.3f"|format(metrics.precision) }}</strong></div>
+  <div class="metric-card"><span>F1 Score</span><strong>{{ "%.3f"|format(metrics.f1_score) }}</strong></div>
+</div>
+<div class="card">
+  <h2>Evaluation</h2>
+  {{ chart_html | safe }}
+</div>
+<div class="card">
+  <h2>Artifacts</h2>
+  <pre>{{ result.artifacts | tojson(indent=2) }}</pre>
+</div>
+{% endblock %}

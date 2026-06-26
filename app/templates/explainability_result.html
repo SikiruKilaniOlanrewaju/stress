@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Explainability Results</h1>
+  <p>Model: {{ model_name }}</p>
+</section>
+<div class="card">
+  <h2>Top Features</h2>
+  {{ chart_html | safe }}
+</div>
+<div class="card">
+  <h2>Feature List</h2>
+  <div class="table-wrap">{{ table_html | safe }}</div>
+</div>
+{% endblock %}

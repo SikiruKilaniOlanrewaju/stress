@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Stress Level Detection</p>
+    <h1>An Interactive Platform for Stress Level Detection</h1>
+    <p class="lede">
+      Upload physiological datasets, train multiple machine learning models, visualize signals,
+      and generate explainable stress predictions from one interface.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="/ui/dataset">Upload Dataset</a>
+      <a class="button secondary" href="/ui/training">Train Model</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="metric"><span>Models</span><strong>RF, XGBoost, SVC, ANN, CNN, LSTM</strong></div>
+    <div class="metric"><span>Signals</span><strong>HR, EDA, EEG, EMG</strong></div>
+    <div class="metric"><span>Outputs</span><strong>Low, Moderate, High Stress</strong></div>
+  </div>
+</section>
+<section class="grid">
+  <div class="card">
+    <h2>Workflow</h2>
+    <ol class="steps">
+      <li>Upload CSV, Excel, or JSON</li>
+      <li>Clean and normalize biosignals</li>
+      <li>Extract time and frequency features</li>
+      <li>Train and evaluate models</li>
+      <li>Generate predictions and explanations</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Deployment Ready</h2>
+    <p>FastAPI backend, SQLite development storage, PostgreSQL-ready structure, Docker support, and modular services.</p>
+  </div>
+</section>
+{% endblock %}

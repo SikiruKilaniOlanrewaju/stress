@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ project_name }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">{{ project_name }}</div>
+          <div class="brand-subtitle">Stress Level Analysis</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/ui">Home</a>
+        <a href="/ui/dataset">Dataset Upload</a>
+        <a href="/ui/training">Model Training</a>
+        <a href="/ui/prediction">Prediction</a>
+        <a href="/ui/explainability">Explainability</a>
+        <a href="/ui/reports">Reports</a>
+        <a href="/docs">API Docs</a>
+      </nav>
+      <div class="sidebar-note">
+        Large dataset support and research-grade ML workflow. This is an interactive platform for stress level detection using physiological signals. Upload datasets, train models, visualize signals, and generate explainable predictions.
+      </div>
+    </aside>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

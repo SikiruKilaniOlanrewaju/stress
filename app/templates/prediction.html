@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Stress Prediction</h1>
+  <p>Run single-sample or batch predictions using a trained model.</p>
+</section>
+<div class="grid two">
+  <form class="panel form" action="/ui/prediction" method="post">
+    <h2>Single Sample</h2>
+    <label>Model</label>
+    <select name="model_name">
+      {% for model in models %}
+        <option value="{{ model }}" {% if model == 'ann' %}selected{% endif %}>{{ model }}</option>
+      {% endfor %}
+    </select>
+    <label>Subject ID</label>
+    <input type="number" name="subject_id" value="7" step="1" />
+    <label>Heart Rate</label>
+    <input type="number" name="heart_rate" value="88.2" step="0.1" required />
+    <label>EDA</label>
+    <input type="number" name="eda" value="0.28" step="0.01" required />
+    <label>EEG Alpha</label>
+    <input type="number" name="eeg_alpha" value="1.04" step="0.01" required />
+    <label>EEG Beta</label>
+    <input type="number" name="eeg_beta" value="1.18" step="0.01" required />
+    <label>EEG Theta</label>
+    <input type="number" name="eeg_theta" value="1.11" step="0.01" required />
+    <label>EEG Delta</label>
+    <input type="number" name="eeg_delta" value="0.95" step="0.01" required />
+    <label>EMG</label>
+    <input type="number" name="emg" value="0.31" step="0.01" required />
+    <label>Skin Conductance</label>
+    <input type="number" name="skin_conductance" value="1.72" step="0.01" required />
+    <label>HRV</label>
+    <input type="number" name="hrv" value="41.5" step="0.1" required />
+    <button class="button primary" type="submit">Predict Sample</button>
+  </form>
+
+  <form class="panel form" action="/ui/prediction/batch" method="post" enctype="multipart/form-data">
+    <h2>Batch CSV Upload</h2>
+    <label>Model</label>
+    <select name="model_name">
+      {% for model in models %}
+        <option value="{{ model }}" {% if model == 'ann' %}selected{% endif %}>{{ model }}</option>
+      {% endfor %}
+    </select>
+    <label>CSV File</label>
+    <input type="file" name="file" accept=".csv,.xlsx,.xls,.json" required />
+    <p class="muted">Columns should include subject_id, heart_rate, eda, eeg_alpha, eeg_beta, eeg_theta, eeg_delta, emg, skin_conductance, and hrv.</p>
+    <button class="button primary" type="submit">Predict Batch</button>
+  </form>
+</div>
+{% endblock %}

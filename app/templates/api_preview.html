@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>API Preview</h1>
+  <p>The HTML frontend is backed by the same FastAPI services and endpoints.</p>
+</section>
+<div class="card">
+  <pre>
+POST /upload_dataset
+POST /train_model
+POST /predict
+GET /metrics/{model_name}
+GET /feature_importance/{model_name}
+  </pre>
+</div>
+{% endblock %}

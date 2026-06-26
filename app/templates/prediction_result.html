@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <h1>Prediction Result</h1>
+  <p>
+    {% if batch_mode %}
+      Batch prediction completed for <strong>{{ batch_count }}</strong> records.
+    {% else %}
+      Predicted stress class: <strong>{{ result.predicted_class }}</strong>
+    {% endif %}
+  </p>
+</section>
+{% if not batch_mode %}
+  <div class="grid four metrics-grid">
+    <div class="metric-card"><span>Predicted Class</span><strong>{{ top_class }}</strong></div>
+    <div class="metric-card"><span>Top Probability</span><strong>{{ "%.2f"|format(top_probability_pct) }}%</strong></div>
+    <div class="metric-card"><span>Confidence</span><strong>{{ "%.2f"|format(confidence_pct) }}%</strong></div>
+    <div class="metric-card"><span>Records</span><strong>1</strong></div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Confidence Gauge</h2>
+      {{ gauge_html | safe }}
+    </div>
+    <div class="card">
+      <h2>Probability Distribution</h2>
+      {{ donut_html | safe }}
+    </div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Class Breakdown</h2>
+      {{ chart_html | safe }}
+    </div>
+    <div class="card">
+      <h2>Probability Table</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Probability</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in probability_rows %}
+              <tr>
+                <td>{{ row['class'] }}</td>
+                <td>{{ "%.2f"|format(row.probability_pct) }}%</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <div class="section-head">
+        <h2>SHAP-style Local Explanation</h2>
+        <span>{{ local_explanation.note }}</span>
+      </div>
+      {{ local_explanation.chart_html | safe }}
+    </div>
+    <div class="card">
+      <h2>Local Feature Table</h2>
+      <div class="table-wrap">{{ local_explanation.table_html | safe }}</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-head">
+      <h2>ANN vs Random Forest</h2>
+      <span>{{ comparison.note }}</span>
+    </div>
+    {% if comparison.available %}
+      <div class="grid two comparison-grid">
+        {% for item in comparison.cards %}
+          <div class="comparison-card">
+            <div class="comparison-head">
+              <strong>{{ item.model_name|upper }}</strong>
+              <span>{{ item.predicted_class }}</span>
+            </div>
+            <div class="comparison-metrics">
+              <div><span>Confidence</span><strong>{{ "%.2f"|format(item.confidence_pct) }}%</strong></div>
+              <div><span>Top Probability</span><strong>{{ "%.2f"|format(item.top_probability_pct) }}%</strong></div>
+            </div>
+            <div class="mini-prob-list">
+              {% for prob in item.probabilities %}
+                <div class="mini-prob-row">
+                  <span>{{ prob.class }}</span>
+                  <strong>{{ "%.2f"|format(prob.probability_pct) }}%</strong>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="card-inner">{{ comparison.chart_html | safe }}</div>
+      <div class="table-wrap">{{ comparison.table_html | safe }}</div>
+    {% else %}
+      <p class="muted">{{ comparison.note }}</p>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="grid four metrics-grid">
+    <div class="metric-card"><span>Records</span><strong>{{ batch_summary.records }}</strong></div>
+    <div class="metric-card"><span>Avg Confidence</span><strong>{{ "%.2f"|format(batch_summary.avg_confidence) }}%</strong></div>
+    <div class="metric-card"><span>Top Class</span><strong>{{ batch_summary.most_common_class }}</strong></div>
+    <div class="metric-card"><span>Low Confidence</span><strong>{{ batch_summary.low_confidence_count }}</strong></div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Class Distribution</h2>
+      {{ chart_html | safe }}
+      <div class="actions">
+        <a class="button secondary" href="{{ batch_export_url }}">Download CSV Export</a>
+        <a class="button secondary" href="{{ batch_export_xlsx_url }}">Download Excel Export</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Confidence Trend</h2>
+      {{ trend_html | safe }}
+    </div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Confidence Histogram</h2>
+      {{ histogram_html | safe }}
+    </div>
+    <div class="card">
+      <h2>Most Uncertain Records</h2>
+      <div class="table-wrap">{{ uncertain_table | safe }}</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-head">
+      <h2>Batch Preview</h2>
+      <span>Inline confidence bars for each predicted row</span>
+    </div>
+      <div class="confidence-list">
+        {% for row in batch_rows %}
+          <div class="confidence-row">
+            <div class="confidence-meta">
+              <strong>Record {{ row.record_index + 1 }}</strong>
+              <span>{{ row.predicted_class }}</span>
+            </div>
+            <div class="confidence-track">
+              <div class="confidence-fill" style="width: {{ row.confidence_bar }}%;"></div>
+            </div>
+            <div class="confidence-value">{{ "%.2f"|format(row.confidence_pct) }}%</div>
+          </div>
+        {% endfor %}
+      </div>
+  </div>
+{% endif %}
+{% endblock %}
